@@ -1,4 +1,4 @@
-# OpenMPC Launcher tile
+# OpenMPC Launcher tile (legacy: the 3.10.1 route)
 
 A MENU tile inside MPC that lists the apps installed for [mpc-launch](../launcher/) and starts the one you tap. It
 is the "app" counterpart of the Plugin Manager App: the mode slot shim (`modeslot.so`, from the plugin-manager repo)

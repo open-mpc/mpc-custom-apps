@@ -1,4 +1,6 @@
-# mpc-alternate-os
+# mpc-custom-apps
+
+> Private until MPC 3.11 is published. Formerly `mpc-alternate-os`.
 
 How to run your own full-screen software on an Akai MPC standalone device in place of the MPC app, and get the
 device back afterwards.
