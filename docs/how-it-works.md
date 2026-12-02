@@ -10,8 +10,9 @@ Live III) has to stop before your app starts.
 | Screen | `/dev/fb0` shows nothing; use DRM (`/dev/dri/card0`, connector DSI-1, 800x1280 portrait). Landscape (x, y) is drawn at portrait (y, 1279 - x). |
 | Touch | ILI210x evdev device, found by name. Raw 0..2047; landscape X = (2047 - raw_y) * 1280 / 2048, Y = raw_x * 800 / 2048. |
 | Sound | ALSA card `hw:III`, 30 out / 26 in, S32_LE, 44.1 kHz only. No power-up sequence needed. |
-| Pads and buttons in | MIDI on the Public port: pads ch 10 notes + poly aftertouch, buttons and step keys ch 1 notes, Q-Links CC 16-19, wheel CC 100. |
-| Lights out | Start-up SysEx replay, a 3 s heartbeat, then pad/step RGB SysEx and button CCs. See [surface/live3.md](../surface/live3.md). |
+| Pads and buttons in | MIDI on the Public port: pads ch 10 notes + poly aftertouch, buttons and step keys ch 1 notes, Q-Links CC 16-19 (relative steps after the handshake), wheel CC 100. |
+| Panel start | Heartbeat, wait for the panel to accept the host (reply state 2/1), then the start-up SysEx replay; heartbeat every 3 s. Sent too early, the Q-Links send positions. See [lessons.md](lessons.md). |
+| Lights out | Pad and step RGB SysEx, then button CCs, once the panel has its start-up. See [surface/live3.md](../surface/live3.md). |
 | Remote control | `mpc-addin-remote` is loaded into the app too: screenshots, taps, buttons on port 6720 (local), reached by an SSH tunnel. |
 
 Details and measurements: [findings.md](findings.md).

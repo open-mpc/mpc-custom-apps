@@ -17,6 +17,7 @@ at a time, and this repo is about swapping that program safely. Built and tested
 | [docs/how-it-works.md](docs/how-it-works.md) | The hardware seen from Linux: stopping MPC, screen, touch, sound, pads, remote control |
 | [docs/app-structure.md](docs/app-structure.md) | What an app must do, the folder layout, and the `app.conf` |
 | [docs/recovery.md](docs/recovery.md) | If an app hangs or MPC does not come back |
+| [docs/lessons.md](docs/lessons.md) | **Start here for a new alternate OS**: what we learned, bring-up order, the panel handshake, a checklist |
 | [docs/findings.md](docs/findings.md) | Phase 0 results, measured on the device |
 | [surface/live3.md](surface/live3.md) | Live III pad, button and light messages (reference) |
 | [launcher/](launcher/) | `mpc-launch`: runs an app, always restores MPC, carries the remote add-in |
