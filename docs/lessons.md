@@ -108,6 +108,9 @@ Related: the app's pad and step lights are not wasted by the late start; they ar
   restart). Docker writes root-owned files; copy through a container. When a fix lives in a base-layer fork that
   the app pulls in as a submodule, build with the fork mounted over the submodule until it is committed and the
   submodule is moved, or the build silently uses the old code.
+- **Do not edit sources while a build runs.** A file compiled just before an edit can get an object newer than the edited
+  source, so `make` keeps it: the binary then lacks the change with no error. If a change seems to do nothing, `touch` the
+  edited files and build again (we lost an hour to a large page that was never called).
 - **Check the installed binary.** After install, compare checksums on the device with the build.
 - **Do not `pkill -f` on the host**: it matched the working shell once.
 - **Keep one handoff file** for the next session: where things stand, repos, device state, rules, the next step.
