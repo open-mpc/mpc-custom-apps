@@ -19,6 +19,8 @@ at a time, and this repo is about swapping that program safely. Built and tested
 | [docs/how-it-works.md](docs/how-it-works.md) | The hardware seen from Linux: stopping MPC, screen, touch, sound, pads, remote control |
 | [docs/app-structure.md](docs/app-structure.md) | What an app must do, the folder layout, and the `app.conf` |
 | [docs/recovery.md](docs/recovery.md) | If an app hangs or MPC does not come back |
+| [spec/launcher-app.md](spec/launcher-app.md) | **Private draft**: the Launcher app layout, `launcher.json`, what a press does, the runtime contract (v0) |
+| [tools/launcher_check.py](tools/launcher_check.py) | Checks a Launcher folder against the spec (`tests/test_launcher_check.py`) |
 | [docs/lessons.md](docs/lessons.md) | **Start here for a new alternate OS**: what we learned, bring-up order, the panel handshake, a checklist |
 | [docs/findings.md](docs/findings.md) | Phase 0 results, measured on the device |
 | [surface/live3.md](surface/live3.md) | Live III pad, button and light messages (reference) |

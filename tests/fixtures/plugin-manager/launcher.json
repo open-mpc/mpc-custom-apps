@@ -1,0 +1,5 @@
+{
+ "name": "Plugin Manager",
+ "file32": "start.sh",
+ "file64": "start.sh"
+}
