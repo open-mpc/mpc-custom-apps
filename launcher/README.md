@@ -160,6 +160,17 @@ ssh -N -L 6721:127.0.0.1:6720 HOST                     # the remote: http://loca
 `install.sh` never stops anything. It copies new files beside the old ones and then swaps them in, so a running
 app's program is never overwritten in place.
 
+## Checks before and after an app (v2)
+
+- **Launchers switch:** if MPC's saved settings say `Enhancements.Launchers` is off (a crash switches it off), `start` says so,
+  because the Mode menu then shows no tiles; it still starts. `MPC_LAUNCH_REQUIRE_LAUNCHERS=1` refuses instead.
+- **Young MPC:** if MPC has been running less than 10 s, `start` waits out the rest before stopping it.
+- **Display:** after the app ends and before MPC starts, the unit waits (at most 5 s) until no process is DRM master, and
+  says who held it if it gives up. MPC starts after that whatever happens: the unit's last command is the start.
+- **Log:** `/run/mpc-launcher/events` has one JSON line per start, refusal and stop; `/run/mpc-launcher/last` the last reason in words.
+
+Offline tests with stubbed `systemctl`, `systemd-run` and `sleep`: `python3 -m unittest discover -s tests`.
+
 ## What it does not do (yet)
 
 - **Start with no drive.** The stick route needs a drive. Two ways without one, both needing MPC changes, are

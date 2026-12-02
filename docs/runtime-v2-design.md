@@ -23,6 +23,13 @@ from the three tiles on 3.11). Target: the runtime contract in `spec/launcher-ap
 | 8 | structured log | text log | add a one-line JSON event per start, stop, failure to `/run/mpc-launcher/events` | offline |
 | 9 | package validation | none | `install.sh` and the Manager run `tools/launcher_check.py` on a package before installing | offline |
 
+## Status 2026-12-03
+Gaps 1, 2, 3, 4, 5, 8 are in `launcher/device/mpc-launch` with 17 offline tests (`tests/test_mpc_launch.py`, stubs for
+`systemctl`, `systemd-run`, `sleep`; the ExecStopPost line is parsed by `systemd-analyze verify`; a test runs the stop command
+with the helper missing and failing and checks MPC's start still happens). Gap 9 moves to Phase 4 (`pack.py`). Gaps 6 and 7 are
+documentation. **Not yet run on a device**: the first real run is S1 below. The one new thing on the restore path is the
+ExecStopPost command (`sh -c '[ -f ...mpc-launch ] && sh ...mpc-launch after; systemctl start STOCK'`); the start is after a `;`.
+
 ## Offline work first (no device needed)
 1. Make the script testable: a `MPC_LAUNCH_DRY=1` mode that prints the `systemd-run` command and the checks instead of running them;
    `shellcheck`; tests that feed fixture `app.conf`, `MPC.settings` and uptime values.
