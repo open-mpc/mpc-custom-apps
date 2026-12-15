@@ -1,7 +1,7 @@
 # Launcher app specification, v0 (draft 2026-12-03)
 
-**PRIVATE until Akai publishes MPC 3.11.** Derived from the confidential 3.11 preview and from measurements on a Live III
-running 3.11.0.12. Nothing here may go public, or into a public repo, PR or catalog, before that.
+Derived from Akai's MPC 3.11 Launchers feature and from measurements on a Live III running the 3.11.0.12 preview
+build. Not yet re-measured on the public 3.11 release.
 
 Tags: **[measured]** seen on the device; **[ours]** a rule we add; **[assumed]** not measured yet (listed in section 7).
 Check a folder with `tools/launcher_check.py`; its tests are `tests/test_launcher_check.py`.

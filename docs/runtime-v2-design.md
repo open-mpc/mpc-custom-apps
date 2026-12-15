@@ -1,6 +1,6 @@
 # mpc-launch v2: design note (Phase 3, 2026-12-03)
 
-**PRIVATE until Akai publishes MPC 3.11.** Starting point: `launcher/device/mpc-launch` (161 lines, in daily use on 3.10.1 and
+Starting point: `launcher/device/mpc-launch` (161 lines, in daily use on 3.10.1 and
 from the three tiles on 3.11). Target: the runtime contract in `spec/launcher-app.md` section 5.
 
 ## What v1 already does (kept)

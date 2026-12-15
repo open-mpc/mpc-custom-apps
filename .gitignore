@@ -1,3 +1,4 @@
 # Personal notes, local only
 /private/
 /template/bin/
+__pycache__/

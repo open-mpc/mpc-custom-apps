@@ -1,6 +1,6 @@
 # Writing a custom app for an MPC (author guide, draft)
 
-**PRIVATE until Akai publishes MPC 3.11.** This guide is for someone who wants their own full-screen program (a groovebox, a tool, a
+This guide is for someone who wants their own full-screen program (a groovebox, a tool, a
 different OS-like experience) to start from a tile in the MPC's Mode menu and give the MPC back when it ends. It collects what the
 other docs say in the order you need it. Facts are for the **MPC Live III**; other devices are untested.
 
