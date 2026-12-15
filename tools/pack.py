@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack a Launcher app folder into the zip the Plugin Manager (and a person with a USB stick) installs.
+"""Pack a launcher folder into the zip the Plugin Manager (and a person with a USB stick) installs.
 
     pack.py APPDIR --id ID --version VERSION [--out DIR]
 

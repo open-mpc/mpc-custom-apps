@@ -1,15 +1,15 @@
-# Writing a custom app for an MPC (author guide, draft)
+# Writing a takeover launcher for an MPC (author guide, draft)
 
 This guide is for someone who wants their own full-screen program (a groovebox, a tool, a
 different OS-like experience) to start from a tile in the MPC's Mode menu and give the MPC back when it ends. It collects what the
 other docs say in the order you need it. Facts are for the **MPC Live III**; other devices are untested.
 
-Related: [spec/launcher-app.md](../spec/launcher-app.md) (the format, exact), [docs/lessons.md](lessons.md) (what went wrong for us),
+Related: [spec/takeover-launchers.md](../spec/takeover-launchers.md) (what we add to Akai's format), [docs/lessons.md](lessons.md) (what went wrong for us),
 [surface/live3.md](../surface/live3.md) (panel messages), [docs/recovery.md](recovery.md), [launcher/README.md](../launcher/README.md).
 
 ## 1. What you are building
 
-A takeover app: you press a tile, `mpc-launch` stops the MPC program, your program owns the screen, touch, sound card and pads, and
+A takeover launcher (Akai's format: see [mpc-sdk](https://github.com/inmusic-software/mpc-sdk/tree/980ef41d3d19547b367a73c7c39dd8f3e40522c0/features/code/launchers)): you press a tile, `mpc-launch` stops the MPC program, your program owns the screen, touch, sound card and pads, and
 when it ends (you leave it, it crashes, a time limit runs out) the MPC program starts again. Nothing in MPC is changed. The tile is
 three small files; the program is yours.
 
@@ -19,7 +19,7 @@ You can write the program in anything that runs on 64-bit Linux ARM: C, C++ (JUC
 
 1. **Build a program** that draws a frame and leaves on SIGTERM. Start from `template/` (MIT, plain C, DRM only): `./build.sh` makes
    `bin/hello` for 64-bit ARM in Docker.
-2. **Give it a tile folder** (see [spec](../spec/launcher-app.md) section 2):
+2. **Give it a tile folder** (see [spec](../spec/takeover-launchers.md) section 2):
    ```
    hello/
      launcher.json   {"name": "Hello", "file32": "start.sh", "file64": "start.sh"}
@@ -30,7 +30,7 @@ You can write the program in anything that runs on 64-bit Linux ARM: C, C++ (JUC
 4. **Install the program** with the launcher: `launcher/install.sh root@HOST hello bin/hello` (ssh; copies it to
    `/data/mpc-launcher/apps/hello` beside an `app.conf`, stops nothing). Copy the tile folder to the drive's `Launchers/` folder
    (`/nvme/Launchers/hello`).
-5. **Open the Mode menu, page 3** (the three dots): the tile is there. Press it.
+5. **Switch on Enhancements and Launchers** (Preferences > Enhancements), then open the mode menu and go to the page after the last mode page (page 3 on our Live III): the tile is there. Press it.
 
 Installing from the Plugin Manager instead of ssh is planned (`tools/pack.py` already builds the zip); the app and the launcher
 runtime are not yet carried inside the tile folder. See `docs/runtime-v2-design.md`.
@@ -40,7 +40,7 @@ program does.
 
 ## 3. What your program must do
 
-The contract, in the order it bites ([spec](../spec/launcher-app.md) section 5 is the formal version):
+The contract, in the order it bites ([spec](../spec/takeover-launchers.md) section 5 is the formal version):
 
 - **A self-test.** `--self-test FILE` that needs no hardware (load what you load, render a little sound) and exits non-zero on failure.
   The launcher runs it while MPC is still up; a failure leaves MPC running.

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Check a Launcher app folder (<drive>/Launchers/<id>/) against spec/launcher-app.md.
+"""Check a launcher folder (<drive>/Launchers/<id>/) against spec/takeover-launchers.md.
 
     launcher_check.py FOLDER [FOLDER ...] [--strict] [--json]
 
 Exit 0: no errors (and no warnings with --strict). Exit 1: errors. Exit 2: bad usage.
-Rules marked [measured] come from the Live III on MPC 3.11 (spec/launcher-app.md section 3); the rest are ours.
+Rules marked [measured] come from the Live III on MPC 3.11 (spec/takeover-launchers.md section 2); the rest are ours.
 """
 import argparse
 import json
@@ -120,7 +120,7 @@ def check(folder):
 
     for k in sorted(set(data) - KNOWN_KEYS):
         if k in GUESSED_KEYS:
-            rep.warn("key-ignored", f"{k!r} is not a key MPC reads; it does nothing")
+            rep.warn("key-ignored", f"{k!r} did not give a tile in our preview-build test (Akai's docs say `file` is valid); give file64 and file32")
         elif k.startswith(("macos-", "windows-", "linux-")):
             rep.warn("key-desktop", f"{k!r} is for the desktop build; ignored on the device")
         else:
