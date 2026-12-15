@@ -1,6 +1,4 @@
-# mpc-custom-apps
-
-> Formerly `mpc-alternate-os`.
+# MP Custom Apps
 
 How to run your own full-screen software on an Akai MPC standalone device in place of the MPC app, and get the
 device back afterwards.
